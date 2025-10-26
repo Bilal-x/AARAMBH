@@ -1,40 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Girls Oppana Registration - AARAMBH 25</title>
-  <link rel="stylesheet" href="modal.css" />
-  <link rel="stylesheet" href="reg.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oppana Registration - AARAMBH 25</title>
+  <link rel="stylesheet" href="modal.css">
+  <link rel="stylesheet" href="reg.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+
 </head>
 <body>
   <header>
-    <h1>Girls Oppana Registration</h1>
+    <h1>Oppana Registration</h1>
     <a href="../events.html">← Back to Events</a>
   </header>
 
+  <div class="code-of-conduct">
+    <h3>Code of Conduct</h3>
+    <ol>
+      <li>Performers are requested to be present at the venue at their assigned time slot without delay.</li>
+      <li>Each team/performance will be allotted a maximum of 10  minutes on stage. Kindly ensure your performance fits within this duration.</li>
+      <li>Participants are expected to wear proper cultural attire appropriate for Oppana, maintaining dignity and cultural decorum.</li>
+      <li>Please bring your required music or backing track in a USB pendrive or on your phone, prepared for immediate use.</li>
+      <li>All performers are expected to maintain respectful behaviour and stage etiquette during their performance.</li>
+      <li>In case of any unforeseen circumstances, the Organising Committee reserves the right to take necessary decisions in the interest of smooth event management.</li>
+      <li>Participants are kindly requested to cooperate and adhere to all the above guidelines to ensure a well-conducted event.</li>
+    </ol>
+  </div>
+  
+
   <main>
     <form id="registrationForm">
-      <label for="groupLeader">Group Leader Name *</label>
-      <input type="text" id="groupLeader" name="groupLeader" required />
+      <label for="leaderName">Group Leader Name *</label>
+      <input type="text" id="leaderName" name="leaderName" required>
+
+      <label for="leaderUSN">Group Leader USN *</label>
+      <input type="text" id="leaderUSN" name="leaderUSN" required>
 
       <label for="teamName">Team Name *</label>
-      <input type="text" id="teamName" name="teamName" required />
+<input type="text" id="teamName" name="teamName" required>
 
-      <label for="membersCount">Number of Members *</label>
-      <input
-        type="number"
-        id="membersCount"
-        name="membersCount"
-        placeholder="Maximum 10 members"
-        required
-      />
+      <label for="memberCount">Number of Members in the Group *</label>
+      <input type="number" id="memberCount" name="memberCount" placeholder="Maximum 8 members" required>
 
       <label for="contact">Phone Number (WhatsApp) *</label>
-      <input type="tel" id="contact" name="contact" required />
+      <input type="tel" id="contact" name="contact" required>
 
       <label for="department">Department *</label>
       <select id="department" name="department" required>
@@ -66,7 +78,7 @@
     <p>AARAMBH 25 © PA College of Engineering | Freshers Day 2025</p>
   </footer>
 
-  <!-- Modal -->
+  <!-- Custom Modal -->
   <div id="customModal" class="modal-overlay">
     <div class="modal-glass">
       <p id="modalMessage"></p>
@@ -74,15 +86,11 @@
     </div>
   </div>
 
+  <!-- Firebase Modules -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
-    import {
-      getFirestore,
-      collection,
-      addDoc,
-      serverTimestamp,
-    } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
-    import { showModal } from "./modal.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+    import { showModal } from './modal.js';
 
     const firebaseConfig = {
       apiKey: "AIzaSyCzeo4SGx6HXMNjL98W8_k6p1tznO86RbQ",
@@ -91,51 +99,50 @@
       storageBucket: "fd-reg.firebasestorage.app",
       messagingSenderId: "1080056778615",
       appId: "1:1080056778615:web:b0ff2d73340be55dcf1b72",
-      measurementId: "G-2J0S3HEYQY",
+      measurementId: "G-2J0S3HEYQY"
     };
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
+
     const form = document.getElementById("registrationForm");
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const groupLeader = form.groupLeader.value.trim();
-      const teamName = form.teamName.value.trim();
-      const membersCount = form.membersCount.value.trim();
+
+      const leaderName = form.leaderName.value.trim();
+      const leaderUSN = form.leaderUSN.value.trim();
+      const memberCount = form.memberCount.value.trim();
       const contact = form.contact.value.trim();
       const department = form.department.value;
       const year = form.year.value;
+      const teamName = form.teamName.value.trim();
 
-      if (
-        !groupLeader ||
-        !teamName ||
-        !membersCount ||
-        !contact ||
-        !department ||
-        !year
-      ) {
-        showModal("Please complete all mandatory fields!");
-        return;
-      }
+
+      // Validation
+      if (!leaderName || !leaderUSN || !teamName || !memberCount || !contact || !department || !year) {
+  showModal("Please complete all mandatory fields!");
+  return;
+}
 
       const data = {
-        groupLeader,
+        leaderName,
+        leaderUSN,
         teamName,
-        membersCount,
+        memberCount,
         contact,
         department,
         year,
         event: "Girls Oppana",
-        timestamp: serverTimestamp(),
+        timestamp: serverTimestamp()
       };
 
       try {
         await addDoc(collection(db, "registrations"), data);
         showModal("Registration Successful! Your info has been submitted.");
         form.reset();
-      } catch (err) {
-        showModal("Error: " + err.message);
+      } catch (error) {
+        showModal("Error: " + error.message);
       }
     });
   </script>

@@ -16,10 +16,24 @@
     <a href="../events.html">← Back to Events</a>
   </header>
 
+
+  <div class="code-of-conduct">
+    <h3>Code of Conduct</h3>
+    <ol>
+      <li>Performers are requested to be present at the venue at their assigned time slot without delay.</li>
+      <li>Each participant will be allotted a maximum of 1-3 minutes on the ramp (depending on event schedule). Kindly ensure your walk fits within this duration.</li>
+      <li>Participants must appear in neat, stylish, and appropriate attire suitable for the fashion theme of the event.</li>
+      <li>Please bring your required music or backing track in a USB pendrive or on your phone, prepared for immediate use.</li>
+      <li>Performers are expected to maintain graceful stage presence, proper etiquette, and respectful behaviour at all times.</li>
+      <li>In case of any unforeseen circumstances, the Organising Committee reserves the right to take necessary decisions in the interest of smooth event management.</li>
+      <li>Participants are kindly requested to cooperate and adhere to all the above guidelines to ensure a well-conducted event.</li>
+    </ol>
+  </div>
+
   <main>
     <form id="registrationForm">
-      <label for="participantName">Participant Name *</label>
-      <input type="text" id="participantName" name="participantName" required />
+      <label for="name">Participant Name *</label>
+      <input type="text" id="name" name="name" required />
 
       <label for="usn">USN *</label>
       <input type="text" id="usn" name="usn" required />
@@ -95,20 +109,20 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      const participantName = form.participantName.value.trim();
+      const name = form.name.value.trim();
       const usn = form.usn.value.trim();
       const contact = form.contact.value.trim();
       const category = form.category.value;
       const department = form.department.value;
       const year = form.year.value;
 
-      if (!participantName || !usn || !contact || !category || !department || !year) {
+      if (!name || !usn || !contact || !category || !department || !year) {
         showModal("Please complete all mandatory fields!");
         return;
       }
 
       const data = {
-        participantName,
+        name,
         usn,
         contact,
         category,

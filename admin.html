@@ -132,8 +132,9 @@
       <option>Solo Dance</option>
       <option>Group Dance</option>
       <option>Mime Show</option>
-      <option>Fashion Show</option>
-      <option>Oppana</option>
+      <option>Fashion Show / Ramp Walk
+    </option>
+      <option>Girls Oppana</option>
       <option>Mono Act</option>
       <option>Cultural Program</option>
     </select>
@@ -156,16 +157,24 @@
 
   <table>
     <thead>
-      <tr>
-        <th>Name</th>
-        <th>USN</th>
-        <th>Event</th>
-        <th>Department</th>
-        <th>Year</th>
-        <th>Contact</th>
-        <th>Members</th> 
-      </tr>
-    </thead>
+        <tr>
+          <th>Name</th>
+          <th>USN</th>
+          <th>Event</th>
+          <th>Department</th>
+          <th>Year</th>
+          <th>Contact</th>
+          <th>Members</th>
+          <th>Team Name</th>
+          <th>Performance Title</th>
+          <th>Performance Name</th>
+          <th>Performance Type</th>
+          <th>Category</th>
+          <th>Theme</th>
+          <th>Group Size</th>
+        </tr>
+      </thead>
+      
     <tbody id="regTableBody">
       <tr><td colspan="6" style="text-align:center; color: gray;">Loading...</td></tr>
     </tbody>
@@ -215,24 +224,31 @@
     }
 
     function renderTable(dataArray) {
-      if (!dataArray.length) {
-        tableBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color: gray;">No records found</td></tr>`;
-        return;
-      }
+  if (!dataArray.length) {
+    tableBody.innerHTML = `<tr><td colspan="14" style="text-align:center; color: gray;">No records found</td></tr>`;
+    return;
+  }
 
-      tableBody.innerHTML = dataArray.map(data => `
-        <tr>
-          <td>${data.fullName || data.leaderName || "—"}</td>
-          <td>${data.usn || data.leaderUSN || "—"}</td>
-          <td>${data.event || "—"}</td>
-          <td>${data.department || "—"}</td>
-          <td>${data.year || "—"}</td>
-          <td>${data.contact || "—"}</td>
-          <td>${"memberCount" in data && data.memberCount ? data.memberCount : "-"}</td>
+  tableBody.innerHTML = dataArray.map(data => `
+    <tr>
+      <td>${data.name || data.leaderName || data.participantName || data.fullName || "—"}</td>
+      <td>${data.usn || data.leaderUSN || "—"}</td>
+      <td>${data.event || "—"}</td>
+      <td>${data.department || "—"}</td>
+      <td>${data.year || "—"}</td>
+      <td>${data.contact || "—"}</td>
+      <td>${"memberCount" in data && data.memberCount ? data.memberCount : "-"}</td>
+      <td>${data.teamName || "-"}</td>
+      <td>${data.performanceTitle || "-"}</td>
+      <td>${data.performanceName || "-"}</td>
+      <td>${data.performanceType || "-"}</td>
+      <td>${data.category || "-"}</td>
+      <td>${data.theme || "-"}</td>
+      <td>${data.groupSize !== null && data.groupSize !== undefined ? data.groupSize : "-"}</td>
+    </tr>
+  `).join("");
+}
 
-        </tr>
-      `).join("");
-    }
 
     loadData();
   </script>

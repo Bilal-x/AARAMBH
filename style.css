@@ -1,4 +1,7 @@
-/* Reset and basic styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Satisfy&display=swap');
+:root { --fv6: "Alex Brush", "Zapfino", cursive; }
+
 * {
     margin: 0;
     padding: 0;
@@ -17,6 +20,36 @@ body {
     min-height: 100vh;
 }
 
+
+:root { --fv3: "Dancing Script", "Segoe Script", cursive; }
+
+.welcome-message {
+    max-width: 700px;
+    margin: 20px auto 60px auto;
+    padding: 20px 25px;
+    color: #fff; /* white font */
+    font-family: var(--fv3);
+    font-size: 1.15em;
+    line-height: 1.5;
+    text-align: center;
+    
+    /* Glass slab effect */
+    background: rgba(149, 118, 118, 0.07);
+    border-radius: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 32px 0 rgba( 31, 38, 135, 0.37 );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    user-select: none;
+    
+    transition: box-shadow 0.3s ease;
+  }
+  
+  .welcome-message:hover {
+    box-shadow: 0 8px 48px 0 rgba( 31, 38, 135, 0.7 );
+  }
+  
+  
 
 header {
     background-color: rgba(0, 0, 0, 0); 
