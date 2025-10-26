@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solo Song Registration - AAJAH 25</title>
+  <link rel="stylesheet" href="modal.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@700;900&display=swap" rel="stylesheet">
+</head>
+  <link rel="stylesheet" href="reg.css">
+
+</head>
+<body>
+  <header>
+    <h1>Solo Song Registration</h1>
+    <a href="../events.html">← Back to Events</a>
+  </header>
+
+  <main>
+    <form id="registrationForm">
+      <label for="name">Full Name *</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="contact">Phone Number (WhatsApp) *</label>
+      <input type="tel" id="contact" name="contact" required>
+
+      
+      <label for="department">Department *</label>
+      <select id="department" name="department" required>
+        <option value="">Select</option>
+        <option>First Year Department</option>
+        <option>CSE</option>
+        <option>AI/ML</option>
+        <option>Mech</option>
+        <option>BT</option>
+        <option>ICSB</option>
+        <option>Civil</option>
+        <option>ECE</option>
+      </select>
+
+      <label for="usn">USN *</label>
+    <input type="text" id="usn" name="usn" required>
+
+      <label for="year">Year *</label>
+      <select id="year" name="year" required>
+        <option value="">Select</option>
+        <option>1st</option>
+        <option>2nd</option>
+        <option>3rd</option>
+        <option>4th</option>
+      </select>
+
+      <button type="submit">Register</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>AAJAH 25 © PA College of Engineering | Freshers Day 2025</p>
+  </footer>
+
+  <!-- Firebase Modules -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCzeo4SGx6HXMNjL98W8_k6p1tznO86RbQ",
+      authDomain: "fd-reg.firebaseapp.com",
+      projectId: "fd-reg",
+      storageBucket: "fd-reg.firebasestorage.app",
+      messagingSenderId: "1080056778615",
+      appId: "1:1080056778615:web:b0ff2d73340be55dcf1b72",
+      measurementId: "G-2J0S3HEYQY"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const form = document.getElementById("registrationForm");
+
+    import { showModal } from './modal.js';
+
+    form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = form.name.value.trim();
+  const contact = form.contact.value.trim();
+  const department = form.department.value;
+  const year = form.year.value;
+  const usn = form.usn.value.trim();
+
+
+  // Validation: Check if all mandatory fields are filled
+  if (!name || !usn || !contact || !department || !year) {
+    showModal("Please complete all mandatory fields!");
+    return;
+  }
+
+  const data = {
+    name,
+    contact,
+    department,
+    usn,
+    year,
+    event: "Solo Song", // Change per event
+    timestamp: serverTimestamp()
+  };
+
+  try {
+    await addDoc(collection(db, "registrations"), data);
+    showModal("Registration Successful! Your info has been submitted.");
+    form.reset();
+  } catch (error) {
+    showModal("Error: " + error.message);
+  }
+});
+  </script>
+
+<div id="customModal" class="modal-overlay">
+    <div class="modal-glass">
+      <p id="modalMessage"></p>
+      <button id="closeModal" class="modal-btn">Close</button>
+    </div>
+  </div>
+</body>
+</html>

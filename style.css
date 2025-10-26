@@ -1,0 +1,196 @@
+/* Reset and basic styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Montserrat', Arial, sans-serif;
+    background-color: #000000; 
+    color:#ffd700; 
+    background-image: none;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    min-height: 100vh;
+}
+
+
+header {
+    background-color: rgba(0, 0, 0, 0); 
+    padding: 24px 0 10px 0;
+    text-align: center;
+    /* Subtle border for the glass edge, retained from previous step */
+    border-bottom: 2px solid rgba(217, 166, 0, 0.3); 
+    /* Stronger shadow for depth on the glass */
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4); 
+    
+    /* THE GLASS EFFECT: Creates the frosted look by blurring the body content behind it */
+    backdrop-filter: blur(10px) saturate(180%); 
+    -webkit-backdrop-filter: blur(10px) saturate(180%);
+}   
+
+    h1, h2, h3 {
+        font-family: 'Bebas Neue', sans-serif; /* Bold condensed font */
+        letter-spacing: 2px;
+        text-shadow: none; /* Remove glow effects */
+    }
+
+    header h1 {
+        /* Font color retained */
+        font-size: 2.4em;
+        letter-spacing: 2px;
+        color: #d9a600;
+        text-shadow: none; 
+    }
+
+header .subtitle {
+    color: #cc3cb3;
+    font-size: 1.1em;
+    margin-left: 8px;
+}
+
+header .college {
+    font-size: 1em;
+    color: #bfa0d4;
+    margin-bottom: 10px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+nav ul li a {
+    color: #ffd700;
+    text-shadow: none; /* Remove glow */
+    transition: color 0.3s ease;
+  }
+nav ul li a:hover {
+    color: #fff;
+  }
+
+.container {
+    max-width: 1200px;
+    width: 90%;
+    margin: 0 auto; 
+    padding: 0 15px; 
+    text-align: center; 
+}
+
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 14px;
+    font-size: 1em;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: border 0.2s, color 0.2s;
+}
+
+nav a.active, nav a:hover {
+    color: #d9a600;
+    border-bottom: 2px solid #d9a600;
+}
+
+/* Poster Section */
+.poster-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.poster {
+    width: 350px;
+    max-width: 90vw;
+    box-shadow: 0 6px 20px 0 rgba(255, 153, 0, 0.15);
+    border-radius: 18px;
+}
+
+/* Tagline & Button */
+.tagline {
+    text-align: center;
+    margin: 36px 0 24px 0;
+}
+
+.tagline h2 {
+    font-size: 2em;
+    color: #d9a600;
+    text-shadow: none;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.explore-btn-container {
+    text-align: center;
+    margin-bottom: 120px;
+}
+
+.explore-btn {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 14px 46px;
+    background: linear-gradient(90deg, #cc3cb3 20%, #d9a600 100%);
+    color: #180318;
+    font-size: 1.16em;
+    font-weight: 600;
+    border: none;
+    border-radius: 28px;
+    text-decoration: none;
+    letter-spacing: 1.1px;
+    box-shadow: 0 4px 14px rgba(204, 60, 179, 0.3);
+    transition: background 0.2s, box-shadow 0.2s, color 0.2s;
+    cursor: pointer;
+}
+
+.explore-btn:hover {
+    background: linear-gradient(90deg, #d9a600 60%, #cc3cb3 100%);
+    color: #43003a;
+    box-shadow: 0 6px 20px rgba(217, 166, 0, 0.3);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    width: 100%;
+    padding: 20px 0;
+    background: rgba(15, 15, 15, 0.4); /* Dark glass effect */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-top: 1px solid rgba(255, 215, 0, 0.2); /* Subtle gold border */
+    color: #ffd700; /* Gold text */
+    font-size: 0.9em;
+    box-shadow: 0 -2px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  footer p {
+    margin: 0;
+    color: #ccc;
+  }
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.36em;
+    }
+    .poster {
+        width: 99vw;
+        border-radius: 10vw;
+    }
+    .tagline h2 {
+        font-size: 1.2em;
+    }
+    .explore-btn {
+        padding: 10px 13vw;
+        font-size: 1em;
+    }
+    footer {
+        font-size: 0.97em;
+        padding: 7px 0 5px;
+    }
+}

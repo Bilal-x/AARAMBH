@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AARAMBH 25 - Admin Dashboard</title>
+  <link rel="stylesheet" href="reg.css" />
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #000;
+      color: #ffd700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 10px;
+    }
+
+    header h1 {
+      font-family: "Bebas Neue", sans-serif;
+      color: #ffd700;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+      background: rgba(20, 20, 20, 0.5);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 15px 20px;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+    }
+
+    select, input {
+      background: rgba(50, 50, 50, 0.6);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 6px;
+      color: #ffd700;
+      padding: 8px 10px;
+    }
+
+    button {
+      background: linear-gradient(90deg, #d72631 20%, #ffd600 100%);
+      border: none;
+      border-radius: 6px;
+      color: #000;
+      font-weight: 700;
+      padding: 8px 18px;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      max-width: 1000px;
+      border-collapse: collapse;
+      background: rgba(15, 15, 15, 0.7);
+      border-radius: 10px;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    th {
+      color: #ffd700;
+      text-transform: uppercase;
+      font-size: 0.9em;
+    }
+
+    tr:hover {
+      background: rgba(255, 215, 0, 0.12);
+    }
+
+    @media (max-width: 768px) {
+  body {
+    padding: 20px 5px;
+  }
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filter-bar select,
+  .filter-bar button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  table {
+    max-width: 100vw;
+    font-size: 0.85em;
+  }
+  th, td {
+    padding: 8px 6px;
+  }
+}
+@media (max-width: 400px) {
+  body {
+    padding: 10px 3px;
+  }
+  header h1 {
+    font-size: 1.4em;
+  }
+  .filter-bar {
+    padding: 10px;
+  }
+  .filter-bar select,
+  .filter-bar button {
+    font-size: 0.9em;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Admin Dashboard - Registrations</h1>
+  </header>
+
+  <section class="filter-bar">
+    <select id="eventFilter">
+      <option value="">All Events</option>
+      <option>Solo Song</option>
+      <option>Group Song</option>
+      <option>Solo Dance</option>
+      <option>Group Dance</option>
+      <option>Mime Show</option>
+      <option>Fashion Show</option>
+      <option>Oppana</option>
+      <option>Mono Act</option>
+      <option>Cultural Program</option>
+    </select>
+
+    <select id="departmentFilter">
+      <option value="">All Departments</option>
+      <option>First Year</option>
+      <option>CSE</option>
+      <option>AI/ML</option>
+      <option>Mech</option>
+      <option>BT</option>
+      <option>ICSB</option>
+      <option>Civil</option>
+      <option>ECE</option>
+    </select>
+
+    <button id="applyFilter">Filter</button>
+    <button id="resetFilter">Reset</button>
+  </section>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>USN</th>
+        <th>Event</th>
+        <th>Department</th>
+        <th>Year</th>
+        <th>Contact</th>
+        <th>Members</th> 
+      </tr>
+    </thead>
+    <tbody id="regTableBody">
+      <tr><td colspan="6" style="text-align:center; color: gray;">Loading...</td></tr>
+    </tbody>
+  </table>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+    import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCzeo4SGx6HXMNjL98W8_k6p1tznO86RbQ",
+      authDomain: "fd-reg.firebaseapp.com",
+      projectId: "fd-reg",
+      storageBucket: "fd-reg.firebasestorage.app",
+      messagingSenderId: "1080056778615",
+      appId: "1:1080056778615:web:b0ff2d73340be55dcf1b72",
+      measurementId: "G-2J0S3HEYQY"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const tableBody = document.getElementById("regTableBody");
+    const eventFilter = document.getElementById("eventFilter");
+    const departmentFilter = document.getElementById("departmentFilter");
+
+    document.getElementById("applyFilter").addEventListener("click", loadFilteredData);
+    document.getElementById("resetFilter").addEventListener("click", () => {
+      eventFilter.value = "";
+      departmentFilter.value = "";
+      loadData();
+    });
+
+    async function loadData() {
+      const snapshot = await getDocs(collection(db, "registrations"));
+      renderTable(snapshot.docs.map(doc => doc.data()));
+    }
+
+    async function loadFilteredData() {
+      let constraints = [];
+      if (eventFilter.value) constraints.push(where("event", "==", eventFilter.value));
+      if (departmentFilter.value) constraints.push(where("department", "==", departmentFilter.value));
+
+      const q = constraints.length ? query(collection(db, "registrations"), ...constraints) : collection(db, "registrations");
+      const snapshot = await getDocs(q);
+      renderTable(snapshot.docs.map(doc => doc.data()));
+    }
+
+    function renderTable(dataArray) {
+      if (!dataArray.length) {
+        tableBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color: gray;">No records found</td></tr>`;
+        return;
+      }
+
+      tableBody.innerHTML = dataArray.map(data => `
+        <tr>
+          <td>${data.fullName || data.leaderName || "—"}</td>
+          <td>${data.usn || data.leaderUSN || "—"}</td>
+          <td>${data.event || "—"}</td>
+          <td>${data.department || "—"}</td>
+          <td>${data.year || "—"}</td>
+          <td>${data.contact || "—"}</td>
+          <td>${"memberCount" in data && data.memberCount ? data.memberCount : "-"}</td>
+
+        </tr>
+      `).join("");
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
