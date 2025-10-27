@@ -6,6 +6,75 @@
   <title>AARAMBH 25 - Admin Dashboard</title>
   <link rel="stylesheet" href="reg.css" />
   <style>
+    /* Dark glass modal overlay */
+.password-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Glass effect popup box */
+.password-modal {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 15px;
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  padding: 25px 40px;
+  max-width: 320px;
+  width: 90%;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  text-align: center;
+}
+
+.password-modal h2 {
+  margin-bottom: 18px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.password-modal input[type="password"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: transparent;
+  color: #fff;
+  font-size: 1em;
+  margin-bottom: 20px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.password-modal input[type="password"]:focus {
+  border-color: #d9a600;
+}
+
+.password-modal button {
+  background: linear-gradient(90deg, #d72631 20%, #ffd600 100%);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 25px;
+  cursor: pointer;
+  font-weight: 700;
+  color: #000;
+  font-size: 1em;
+  transition: background 0.3s;
+}
+
+.password-modal button:hover {
+  background: linear-gradient(90deg, #ffd600 20%, #d72631 100%);
+}
+
     body {
       font-family: "Poppins", sans-serif;
       background: #000;
@@ -124,6 +193,15 @@
     <h1>Admin Dashboard - Registrations</h1>
   </header>
 
+  <div id="passwordModal" class="password-modal-overlay">
+    <div class="password-modal">
+      <h2>Admin Access</h2>
+      <input type="password" id="adminPasswordInput" placeholder="Enter Password" />
+      <button id="adminPasswordSubmit">Submit</button>
+      <p id="passwordError" style="color: #ff4444; display: none; margin-top: 10px;">Incorrect password. Try again.</p>
+    </div>
+  </div>
+
   <section class="filter-bar">
     <select id="eventFilter">
       <option value="">All Events</option>
@@ -181,6 +259,42 @@
   </table>
 
   <script type="module">
+
+
+  // Password modal handling
+  const modal = document.getElementById("passwordModal");
+  const input = document.getElementById("adminPasswordInput");
+  const submitBtn = document.getElementById("adminPasswordSubmit");
+  const errorMsg = document.getElementById("passwordError");
+
+  // Show modal on page load and hide body content
+  document.body.style.overflow = "hidden";
+  modal.style.display = "flex";
+
+  submitBtn.addEventListener("click", () => {
+    const entered = input.value.trim();
+    const SECRET_PASSWORD = "Pace22";  // Change to your password
+
+    if (entered === SECRET_PASSWORD) {
+      modal.style.display = "none";
+      document.body.style.overflow = "auto"; // Enable scrolling
+    } else {
+      errorMsg.style.display = "block";
+      input.value = "";
+      input.focus();
+    }
+  });
+
+  // Allow Enter key to submit password
+  input.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") {
+      submitBtn.click();
+    }
+  });
+
+
+
+
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
     import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
@@ -242,7 +356,6 @@
       <td>${data.performanceTitle || "-"}</td>
       <td>${data.performanceName || "-"}</td>
       <td>${data.performanceType || "-"}</td>
-      <td>${data.category || "-"}</td>
       <td>${data.theme || "-"}</td>
       <td>${data.groupSize !== null && data.groupSize !== undefined ? data.groupSize : "-"}</td>
     </tr>
