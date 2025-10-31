@@ -4,77 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AARAMBH 25 - Admin Dashboard</title>
+  <!-- Link to Poppins for professional font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Bebas+Neue&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  
   <link rel="stylesheet" href="reg.css" />
   <style>
-    /* Dark glass modal overlay */
-.password-modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
-}
-
-/* Glass effect popup box */
-.password-modal {
-  background: rgba(255, 255, 255, 0.07);
-  border-radius: 15px;
-  border: 1.5px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-  padding: 25px 40px;
-  max-width: 320px;
-  width: 90%;
-  color: #fff;
-  font-family: 'Montserrat', sans-serif;
-  text-align: center;
-}
-
-.password-modal h2 {
-  margin-bottom: 18px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-}
-
-.password-modal input[type="password"] {
-  width: 100%;
-  padding: 10px 12px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  background: transparent;
-  color: #fff;
-  font-size: 1em;
-  margin-bottom: 20px;
-  outline: none;
-  transition: border-color 0.3s;
-}
-
-.password-modal input[type="password"]:focus {
-  border-color: #d9a600;
-}
-
-.password-modal button {
-  background: linear-gradient(90deg, #d72631 20%, #ffd600 100%);
-  border: none;
-  border-radius: 8px;
-  padding: 10px 25px;
-  cursor: pointer;
-  font-weight: 700;
-  color: #000;
-  font-size: 1em;
-  transition: background 0.3s;
-}
-
-.password-modal button:hover {
-  background: linear-gradient(90deg, #ffd600 20%, #d72631 100%);
-}
-
+    /* --- Global & Header Styles --- */
     body {
       font-family: "Poppins", sans-serif;
       background: #000;
@@ -83,6 +18,7 @@
       flex-direction: column;
       align-items: center;
       padding: 40px 10px;
+      overflow-x: hidden; /* Prevent horizontal scroll on mobile */
     }
 
     header h1 {
@@ -90,8 +26,10 @@
       color: #ffd700;
       letter-spacing: 2px;
       margin-bottom: 20px;
+      text-align: center;
     }
 
+    /* --- Filter Bar & Button Styles (Made fully responsive) --- */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -103,6 +41,8 @@
       border-radius: 12px;
       padding: 15px 20px;
       border: 1px solid rgba(255, 215, 0, 0.2);
+      width: 100%;
+      max-width: 1000px;
     }
 
     select, input {
@@ -111,6 +51,7 @@
       border-radius: 6px;
       color: #ffd700;
       padding: 8px 10px;
+      flex-grow: 1; /* Allows flex items to grow */
     }
 
     button {
@@ -121,8 +62,17 @@
       font-weight: 700;
       padding: 8px 18px;
       cursor: pointer;
+      white-space: nowrap; /* Prevent button text from wrapping */
     }
 
+    #exportDataButton {
+        display: inline-block;
+        background: linear-gradient(90deg, #0077b6 20%, #00b4d8 100%); /* Blue for action button */
+        color: #fff;
+    }
+
+
+    /* --- TABLE STYLES (Mobile-First Responsiveness) --- */
     table {
       width: 100%;
       max-width: 1000px;
@@ -133,58 +83,158 @@
       backdrop-filter: blur(8px);
     }
 
-    th, td {
-      padding: 10px 12px;
-      text-align: left;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    /* The table header and rows are hidden on small screens */
+    @media screen and (max-width: 768px) {
+        table, thead, tbody, th, td, tr {
+            display: block;
+        }
+
+        /* Hide the actual header row */
+        thead tr {
+            position: absolute;
+            top: -9999px;
+            left: -9999px;
+        }
+
+        /* Make rows look like cards */
+        tr {
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        tr:hover {
+            background: rgba(255, 215, 0, 0.18);
+        }
+
+        /* Convert table data cells into labels and values */
+        td {
+            border: none;
+            position: relative;
+            padding-left: 50%;
+            text-align: right;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            white-space: normal; /* Allow text to wrap */
+        }
+        
+        td:last-child {
+             border-bottom: none;
+        }
+
+        /* Create pseudo-element to display the column header as a label */
+        td:before {
+            content: attr(data-label);
+            position: absolute;
+            left: 0;
+            width: 45%; 
+            padding-left: 10px;
+            font-weight: 600;
+            text-align: left;
+            color: #d72631; /* Red accent for the label */
+        }
+    }
+    
+    /* Desktop table styles (769px and up) */
+    @media screen and (min-width: 769px) {
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        th {
+            color: #ffd700;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 0.5px;
+        }
+        tr:hover {
+            background: rgba(255, 215, 0, 0.12);
+        }
     }
 
-    th {
-      color: #ffd700;
-      text-transform: uppercase;
-      font-size: 0.9em;
+    /* --- Password Modal Styles --- */
+    .password-modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
     }
 
-    tr:hover {
-      background: rgba(255, 215, 0, 0.12);
+    .password-modal {
+        background: rgba(255, 255, 255, 0.07);
+        border-radius: 15px;
+        border: 1.5px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        padding: 25px 40px;
+        max-width: 320px;
+        width: 90%;
+        color: #fff;
+        font-family: 'Montserrat', sans-serif;
+        text-align: center;
+    }
+
+    .password-modal h2 {
+        margin-bottom: 18px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+    }
+
+    .password-modal input[type="password"] {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        background: transparent;
+        color: #fff;
+        font-size: 1em;
+        margin-bottom: 20px;
+        outline: none;
+        transition: border-color 0.3s;
+    }
+
+    .password-modal input[type="password"]:focus {
+        border-color: #d9a600;
+    }
+
+    .password-modal button {
+        background: linear-gradient(90deg, #d72631 20%, #ffd600 100%);
+        border: none;
+        border-radius: 8px;
+        padding: 10px 25px;
+        cursor: pointer;
+        font-weight: 700;
+        color: #000;
+        font-size: 1em;
+        transition: background 0.3s;
+    }
+
+    .password-modal button:hover {
+        background: linear-gradient(90deg, #ffd600 20%, #d72631 100%);
     }
 
     @media (max-width: 768px) {
-  body {
-    padding: 20px 5px;
-  }
-  .filter-bar {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .filter-bar select,
-  .filter-bar button {
-    width: 100%;
-    box-sizing: border-box;
-  }
-  table {
-    max-width: 100vw;
-    font-size: 0.85em;
-  }
-  th, td {
-    padding: 8px 6px;
-  }
-}
-@media (max-width: 400px) {
-  body {
-    padding: 10px 3px;
-  }
-  header h1 {
-    font-size: 1.4em;
-  }
-  .filter-bar {
-    padding: 10px;
-  }
-  .filter-bar select,
-  .filter-bar button {
-    font-size: 0.9em;
-  }
-}
+       body { padding: 20px 5px; }
+       .filter-bar { flex-direction: column; align-items: stretch; }
+       .filter-bar select, .filter-bar button { width: 100%; box-sizing: border-box; }
+        .filter-bar button:not(#exportDataButton) { margin-bottom: 10px; }
+        table { max-width: 100vw; font-size: 0.9em; }
+       
+    }
+    
+    @media (max-width: 400px) {
+        body { padding: 10px 3px; }
+        header h1 { font-size: 1.4em; }
+        .filter-bar { padding: 10px; }
+    }
 
   </style>
 </head>
@@ -193,7 +243,7 @@
     <h1>Admin Dashboard - Registrations</h1>
   </header>
 
-  <div id="passwordModal" class="password-modal-overlay">
+  <div id="passwordModal" class="password-modal-overlay" style="display:flex;">
     <div class="password-modal">
       <h2>Admin Access</h2>
       <input type="password" id="adminPasswordInput" placeholder="Enter Password" />
@@ -210,8 +260,7 @@
       <option>Solo Dance</option>
       <option>Group Dance</option>
       <option>Mime Show</option>
-      <option>Fashion Show / Ramp Walk
-    </option>
+      <option>Fashion Show / Ramp Walk</option>
       <option>Girls Oppana</option>
       <option>Mono Act</option>
       <option>Cultural Program</option>
@@ -232,6 +281,11 @@
     <button id="applyFilter">Filter</button>
     <button id="resetFilter">Reset</button>
   </section>
+    
+    <!-- EXPORT BUTTON AREA -->
+    <div style="width: 100%; max-width: 1000px; text-align: right; margin-bottom: 20px;">
+        <button id="exportDataButton">Export All Data (CSV) 💾</button>
+    </div>
 
   <table>
     <thead>
@@ -244,22 +298,17 @@
           <th>Contact</th>
           <th>Members</th>
           <th>Team Name</th>
-          <th>Performance Title</th>
           <th>Performance Name</th>
           <th>Performance Type</th>
-          <th>Category</th>
-          <th>Theme</th>
-          <th>Group Size</th>
         </tr>
       </thead>
       
     <tbody id="regTableBody">
-      <tr><td colspan="6" style="text-align:center; color: gray;">Loading...</td></tr>
+      <tr><td colspan="10" style="text-align:center; color: gray;">Loading...</td></tr>
     </tbody>
   </table>
 
   <script type="module">
-
 
   // Password modal handling
   const modal = document.getElementById("passwordModal");
@@ -267,101 +316,258 @@
   const submitBtn = document.getElementById("adminPasswordSubmit");
   const errorMsg = document.getElementById("passwordError");
 
-  // Show modal on page load and hide body content
-  document.body.style.overflow = "hidden";
-  modal.style.display = "flex";
+  // Defensive: only show modal logic if elements exist
+  if (modal) {
+    document.body.style.overflow = "hidden";
+    modal.style.display = "flex";
+  }
 
-  submitBtn.addEventListener("click", () => {
-    const entered = input.value.trim();
-    const SECRET_PASSWORD = "Pace22";  // Change to your password
+  const SECRET_PASSWORD = "Pace22";  // Change to your password (kept same as original)
 
-    if (entered === SECRET_PASSWORD) {
-      modal.style.display = "none";
-      document.body.style.overflow = "auto"; // Enable scrolling
-    } else {
-      errorMsg.style.display = "block";
-      input.value = "";
-      input.focus();
-    }
-  });
+  if (submitBtn && input) {
+    submitBtn.addEventListener("click", () => {
+      const entered = input.value.trim();
+      if (entered === SECRET_PASSWORD) {
+        if (modal) modal.style.display = "none";
+        document.body.style.overflow = "auto"; // Enable scrolling
+      } else {
+        if (errorMsg) errorMsg.style.display = "block";
+        input.value = "";
+        input.focus();
+      }
+    });
 
-  // Allow Enter key to submit password
-  input.addEventListener("keypress", (e) => {
-    if (e.key === "Enter") {
-      submitBtn.click();
-    }
-  });
-
-
-
+    // Allow Enter key to submit password
+    input.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        submitBtn.click();
+      }
+    });
+  }
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
     import { getFirestore, collection, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
+    // Firebase config (keys kept as in your file; storageBucket corrected to standard format)
     const firebaseConfig = {
       apiKey: "AIzaSyCzeo4SGx6HXMNjL98W8_k6p1tznO86RbQ",
       authDomain: "fd-reg.firebaseapp.com",
       projectId: "fd-reg",
-      storageBucket: "fd-reg.firebasestorage.app",
+      storageBucket: "fd-reg.appspot.com",
       messagingSenderId: "1080056778615",
       appId: "1:1080056778615:web:b0ff2d73340be55dcf1b72",
       measurementId: "G-2J0S3HEYQY"
     };
 
+    // Initialize Firebase
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
     const tableBody = document.getElementById("regTableBody");
     const eventFilter = document.getElementById("eventFilter");
     const departmentFilter = document.getElementById("departmentFilter");
+    const exportButton = document.getElementById("exportDataButton");
 
-    document.getElementById("applyFilter").addEventListener("click", loadFilteredData);
-    document.getElementById("resetFilter").addEventListener("click", () => {
-      eventFilter.value = "";
-      departmentFilter.value = "";
-      loadData();
-    });
+    // Safe binding: only if elements exist
+    const applyBtn = document.getElementById("applyFilter");
+    const resetBtn = document.getElementById("resetFilter");
+    if (applyBtn) applyBtn.addEventListener("click", loadFilteredData);
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        if (eventFilter) eventFilter.value = "";
+        if (departmentFilter) departmentFilter.value = "";
+        loadData();
+      });
+    }
+
+    // --- NEW EXPORT CODE BLOCK ---
+
+    // 1. Array of all headers to be used in the CSV file
+    const EXPORT_FIELDS = [
+        'name', 
+        'usn', 
+        'event', 
+        'department', 
+        'year', 
+        'contact', 
+        'memberCount', 
+        'teamName', 
+        'performanceName', 
+        'performanceType'
+    ];
+
+    // Helper function to convert JSON data to CSV format
+    function JSONToCSV(data) {
+        // Create the CSV header row (human readable)
+        const headerRow = EXPORT_FIELDS.map(field => {
+            // Convert camelCase/field names to readable header text
+            const human = field.charAt(0).toUpperCase() + field.slice(1).replace(/([A-Z])/g, ' $1');
+            return `"${human}"`;
+        }).join(',');
+        let csv = headerRow + '\n';
+
+        // Loop through the data array and create rows
+        data.forEach(item => {
+            let row = EXPORT_FIELDS.map(fieldName => {
+                let value = '';
+                if (fieldName in item && item[fieldName] !== null && item[fieldName] !== undefined) {
+                    value = item[fieldName];
+                } else {
+                    // Try fallback keys that you used in renderTable
+                    if (fieldName === 'name') {
+                        value = item.name || item.leaderName || item.participantName || item.fullName || '';
+                    } else if (fieldName === 'usn') {
+                        value = item.usn || item.leaderUSN || '';
+                    } else {
+                        value = '';
+                    }
+                }
+                value = String(value).replace(/"/g, '""'); // Escape existing quotes
+                return `"${value}"`; // Wrap value in double quotes
+            });
+            csv += row.join(',') + '\n';
+        });
+        
+        return csv;
+    }
+
+    // Main function to fetch data and trigger download
+    async function exportDataToCSV() {
+        // This fetches ALL data, bypassing the current visual filters
+        const COLLECTION_NAME = "registrations"; 
+        const dbRef = collection(db, COLLECTION_NAME);
+
+        try {
+            const snapshot = await getDocs(dbRef);
+            
+            if (!snapshot || snapshot.empty) {
+                alert('No registration data found to export.');
+                return;
+            }
+
+            // Convert the Firestore documents to a plain array of objects
+            const dataArray = snapshot.docs.map(doc => doc.data());
+            
+            // Convert the data to CSV
+            const csvContent = JSONToCSV(dataArray);
+            
+            // Create a downloadable file (Blob)
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            
+            // Use a temporary link element to trigger the download
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            
+            // Set the file name for the download
+            const filename = `AARAMBH_Registrations_${new Date().toISOString().slice(0, 10)}.csv`;
+            link.setAttribute('download', filename);
+
+            // Attach, click, and remove the link element to start download
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            
+            alert(`Export successful! File: ${filename}`);
+
+        } catch (error) {
+            console.error("Error fetching or exporting data:", error);
+            alert("Failed to export data. Check the console for errors.");
+        }
+    }
+
+    // Add the event listener for the new button (defensive)
+    if (exportButton) exportButton.addEventListener("click", exportDataToCSV);
+
+    // --- END OF NEW EXPORT CODE BLOCK ---
+
 
     async function loadData() {
-      const snapshot = await getDocs(collection(db, "registrations"));
-      renderTable(snapshot.docs.map(doc => doc.data()));
+      try {
+        const snapshot = await getDocs(collection(db, "registrations"));
+        const rows = snapshot && snapshot.docs ? snapshot.docs.map(doc => doc.data()) : [];
+        renderTable(rows);
+      } catch (err) {
+        console.error("loadData error:", err);
+        if (tableBody) tableBody.innerHTML = `<tr><td colspan="10" style="text-align:center; color: gray;">Error loading data</td></tr>`;
+      }
     }
 
     async function loadFilteredData() {
-      let constraints = [];
-      if (eventFilter.value) constraints.push(where("event", "==", eventFilter.value));
-      if (departmentFilter.value) constraints.push(where("department", "==", departmentFilter.value));
+      try {
+        let constraints = [];
+        if (eventFilter && eventFilter.value) constraints.push(where("event", "==", eventFilter.value));
+        if (departmentFilter && departmentFilter.value) constraints.push(where("department", "==", departmentFilter.value));
 
-      const q = constraints.length ? query(collection(db, "registrations"), ...constraints) : collection(db, "registrations");
-      const snapshot = await getDocs(q);
-      renderTable(snapshot.docs.map(doc => doc.data()));
+        const q = constraints.length ? query(collection(db, "registrations"), ...constraints) : collection(db, "registrations");
+        const snapshot = await getDocs(q);
+        const rows = snapshot && snapshot.docs ? snapshot.docs.map(doc => doc.data()) : [];
+        renderTable(rows);
+      } catch (err) {
+        console.error("loadFilteredData error:", err);
+        if (tableBody) tableBody.innerHTML = `<tr><td colspan="10" style="text-align:center; color: gray;">Error loading filtered data</td></tr>`;
+      }
     }
 
     function renderTable(dataArray) {
-  if (!dataArray.length) {
-    tableBody.innerHTML = `<tr><td colspan="14" style="text-align:center; color: gray;">No records found</td></tr>`;
-    return;
-  }
+     if (!tableBody) return;
+     if (!dataArray || !dataArray.length) {
+       tableBody.innerHTML = `<tr><td colspan="10" style="text-align:center; color: gray;">No records found</td></tr>`;
+       return;
+     }
+      
+    // Define all table cells that we want to render, corresponding to the headers
+    const tableFields = [
+        { key: 'name', label: 'Name' },
+        { key: 'usn', label: 'USN' },
+        { key: 'event', label: 'Event' },
+        { key: 'department', label: 'Department' },
+        { key: 'year', label: 'Year' },
+        { key: 'contact', label: 'Contact' },
+        { key: 'memberCount', label: 'Members' },
+        { key: 'teamName', label: 'Team Name' },
+        { key: 'performanceName', label: 'Perf. Name' },
+        { key: 'performanceType', label: 'Perf. Type' }
+    ];
 
-  tableBody.innerHTML = dataArray.map(data => `
-    <tr>
-      <td>${data.name || data.leaderName || data.participantName || data.fullName || "—"}</td>
-      <td>${data.usn || data.leaderUSN || "—"}</td>
-      <td>${data.event || "—"}</td>
-      <td>${data.department || "—"}</td>
-      <td>${data.year || "—"}</td>
-      <td>${data.contact || "—"}</td>
-      <td>${"memberCount" in data && data.memberCount ? data.memberCount : "-"}</td>
-      <td>${data.teamName || "-"}</td>
-      <td>${data.performanceTitle || "-"}</td>
-      <td>${data.performanceName || "-"}</td>
-      <td>${data.performanceType || "-"}</td>
-      <td>${data.theme || "-"}</td>
-      <td>${data.groupSize !== null && data.groupSize !== undefined ? data.groupSize : "-"}</td>
-    </tr>
-  `).join("");
-}
+    tableBody.innerHTML = dataArray.map(data => {
+      // Determine the primary name/USN field dynamically
+      const name = data.name || data.leaderName || data.participantName || data.fullName || "—";
+      const usn = data.usn || data.leaderUSN || "—";
 
+      // Start building the table row with the mobile-friendly data-label attributes
+      let rowHTML = `<tr>`;
+
+      // Render the fixed fields
+      rowHTML += `<td data-label="Name">${escapeHtml(name)}</td>`;
+      rowHTML += `<td data-label="USN">${escapeHtml(usn)}</td>`;
+      rowHTML += `<td data-label="Event">${escapeHtml(data.event || "—")}</td>`;
+      rowHTML += `<td data-label="Department">${escapeHtml(data.department || "—")}</td>`;
+      rowHTML += `<td data-label="Year">${escapeHtml(data.year || "—")}</td>`;
+      rowHTML += `<td data-label="Contact">${escapeHtml(data.contact || "—")}</td>`;
+      rowHTML += `<td data-label="Members">${"memberCount" in data && data.memberCount ? escapeHtml(data.memberCount) : "-"}</td>`;
+      rowHTML += `<td data-label="Team Name">${escapeHtml(data.teamName || "-")}</td>`;
+      rowHTML += `<td data-label="Performance Name">${escapeHtml(data.performanceName || "-")}</td>`;
+      rowHTML += `<td data-label="Performance Type">${escapeHtml(data.performanceType || "-")}</td>`;
+      
+      // Close the row
+      rowHTML += `</tr>`;
+      return rowHTML;
+
+    }).join("");
+    }
+
+    // small helper to prevent markup injection in table cells
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
 
     loadData();
   </script>
